@@ -1,5 +1,6 @@
-describe('template spec', () => {
-  it('passes', () => {
-    cy.visit('https://example.cypress.io')
-  })
-})
+describe("Smoke testing", () => {
+  it("Should open the homepage", () => {
+    cy.visit("https://github.com/anastasiiasmagliy/");
+    //cy.contains("Kitchen Sink").should("be.visible");
+  });
+});
