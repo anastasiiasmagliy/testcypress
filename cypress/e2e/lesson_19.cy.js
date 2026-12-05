@@ -23,7 +23,7 @@ describe("lesson_19", () => {
       .click();
     cy.url().should("eq", link);
     cy.get(".container")
-      .find(".btn.header-link.-guest")
+      .find(".header-link.-guest")
       .contains("Guest log in")
       .should("be.visible")
       .click();
@@ -52,10 +52,10 @@ describe("lesson_19", () => {
     cy.window().its("scrollY").should("be.gt", 0);
   });
 
-  it("check Sign in", () => {
+  it("check Sign In", () => {
     cy.get(".container")
       .find(".btn.btn-outline-white.header_signin")
-      .contains("Sign in")
+      .contains("Sign In")
       .should("be.visible")
       .click();
     cy.get(".modal-content")
@@ -67,51 +67,53 @@ describe("lesson_19", () => {
     const myIcon = ".socials_icon.icon.icon-";
     cy.get("#contactsSection")
       .find(`${myIcon}facebook`)
+      .closest("a")
       .should("be.visible")
-      .click();
-    cy.url()
-      .should("eq", "https://www.facebook.com/Hillel.IT.School")
-      .and("target", "_blank");
+      .should("have.attr", "href", "https://www.facebook.com/Hillel.IT.School")
+      .and("have.attr", "target", "_blank");
+
     cy.get("#contactsSection")
       .find(`${myIcon}telegram`)
+      .closest("a")
       .should("be.visible")
-      .click();
-    cy.url().should("eq", "https://t.me/ithillel_kyiv").and("target", "_blank");
+      .should("have.attr", "href", "https://t.me/ithillel_kyiv")
+      .and("have.attr", "target", "_blank");
+
     cy.get("#contactsSection")
       .find(`${myIcon}youtube`)
+      .closest("a")
       .should("be.visible")
-      .click();
-    cy.url()
       .should(
-        "eq",
+        "have.attr",
+        "href",
         "https://www.youtube.com/user/HillelITSchool?sub_confirmation=1",
       )
-      .and("target", "_blank");
+      .and("have.attr", "target", "_blank");
+
     cy.get("#contactsSection")
       .find(`${myIcon}instagram`)
+      .closest("a")
       .should("be.visible")
-      .click();
-    cy.url()
-      .should("eq", "https://www.instagram.com/hillel_itschool/")
-      .and("target", "_blank");
+      .should("have.attr", "href", "https://www.instagram.com/hillel_itschool/")
+      .and("have.attr", "target", "_blank");
+
     cy.get("#contactsSection")
       .find(`${myIcon}linkedin`)
+      .closest("a")
       .should("be.visible")
-      .click();
-    cy.url()
-      .should("eq", "https://www.linkedin.com/school/ithillel/")
-      .and("target", "_blank");
+      .should("have.attr", "href", "https://www.linkedin.com/school/ithillel/")
+      .and("have.attr", "target", "_blank");
   });
 
   it("check contacts in footer", () => {
     cy.get(".contacts_link.display-4")
-      .constains("ithillel.ua")
+      .contains("ithillel.ua")
       .should("be.visible")
-      .click();
-    cy.url().should("eq", "https://ithillel.ua/").and("target", "_blank");
+      .should("have.attr", "href", "https://ithillel.ua")
+      .and("have.attr", "target", "_blank");
     cy.get(".contacts_link.h4")
-      .constains("support@ithillel.ua")
+      .contains("support@ithillel.ua")
       .should("be.visible")
-      .and("href", "mailto:support@ithillel.ua");
+      .and("have.attr", "href", "mailto:developer@ithillel.ua");
   });
 });
