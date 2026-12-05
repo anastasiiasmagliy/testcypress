@@ -1,0 +1,130 @@
+
+
+====================================================================================================
+
+  (Run Starting)
+
+  ┌────────────────────────────────────────────────────────────────────────────────────────────────┐
+  │ Cypress:        16.3.0                                                                         │
+  │ Browser:        Electron 150 (headless) (deprecated)                                           │
+  │ Node Version:   v24.20.0 (C:\Program Files\nodejs\node.exe)                                    │
+  │ Specs:          1 found (lesson_20.cy.js)                                                      │
+  │ Searched:       C:\Users\anton\gitrepo\testcypress\cypress\e2e\lesson_20.cy.js                 │
+  └────────────────────────────────────────────────────────────────────────────────────────────────┘
+
+Warning: The Electron browser is deprecated as a test browser and will be removed in a future version of Cypress.
+
+Switch to Chrome or another installed browser to avoid a breaking change when you upgrade.
+
+Read more about supported browsers: https://on.cypress.io/launching-browsers
+
+
+────────────────────────────────────────────────────────────────────────────────────────────────────
+                                                                                                    
+  Running:  lesson_20.cy.js                                                                 (1 of 1)
+
+
+  lesson_20
+    Check Rega button
+      √ Check Rega button (3291ms)
+    Register with valid Data
+      √ Check Registration (2804ms)
+    Name field
+      1) Check empty name
+      √ Check name with тест (4970ms)
+      √ Check name with 12345 (5012ms)
+      √ Check name with @#$% (5018ms)
+      √ Check name with a (5003ms)
+      √ Check name with Follow your own heart (5002ms)
+    Last Name field
+      2) Check empty Last name
+      √ Check Last name with тест (6104ms)
+      √ Check Last name with 12345 (5009ms)
+      √ Check Last name with @#$% (5008ms)
+      √ Check Last name with a (4997ms)
+      √ Check Last name with Follow your own heart (5022ms)
+    Email field
+      √ Check empty Email field (5009ms)
+      √ Check testgmail.com (5011ms)
+      √ Check test@ (5007ms)
+      √ Check @gmail.com (5011ms)
+      √ Check test@@gmail.com (5017ms)
+      √ Check test @gmail.com (5004ms)
+      √ Check test@gmail..com (5006ms)
+    Password field
+      √ Check empty Password field (4884ms)
+      √ Check Test123 (5012ms)
+      √ Check Test123456789012 (5004ms)
+      √ Check test1234 (4983ms)
+      √ Check TEST1234 (6023ms)
+      √ Check Testtest (4986ms)
+      √ Check 12345678 (5021ms)
+      √ Check testtest (5005ms)
+      √ Check TESTTEST (5021ms)
+      √ Check !@#$%^&* (5011ms)
+    Re-enter password field
+      √ Check empty Re-enter password field (4997ms)
+      √ Check if passwords don't match (5007ms)
+      √ Check Test123 (5013ms)
+      √ Check Test123456789012 (5008ms)
+      √ Check test1234 (5016ms)
+      √ Check TEST1234 (6044ms)
+      √ Check Testtest (6007ms)
+      √ Check 12345678 (4968ms)
+      √ Check testtest (5004ms)
+      √ Check TESTTEST (6023ms)
+      √ Check !@#$%^&* (6033ms)
+
+
+  40 passing (4m)
+  2 failing
+
+  1) lesson_20
+       Name field
+         Check empty name:
+     AssertionError: Timed out retrying after 4000ms: Expected to find content: 'Name is required' within the element: <div.invalid-feedback> but never did.
+      at Context.eval (webpack://testcypress/./cypress/e2e/lesson_20.cy.js:80:9)
+
+  2) lesson_20
+       Last Name field
+         Check empty Last name:
+     AssertionError: Timed out retrying after 4000ms: Expected to find content: 'Last name is required' within the element: <div.invalid-feedback> but never did.
+      at Context.eval (webpack://testcypress/./cypress/e2e/lesson_20.cy.js:109:9)
+
+
+
+
+  (Results)
+
+  ┌────────────────────────────────────────────────────────────────────────────────────────────────┐
+  │ Tests:        42                                                                               │
+  │ Passing:      40                                                                               │
+  │ Failing:      2                                                                                │
+  │ Pending:      0                                                                                │
+  │ Skipped:      0                                                                                │
+  │ Screenshots:  2                                                                                │
+  │ Video:        false                                                                            │
+  │ Duration:     3 minutes, 42 seconds                                                            │
+  │ Spec Ran:     lesson_20.cy.js                                                                  │
+  └────────────────────────────────────────────────────────────────────────────────────────────────┘
+
+
+  (Screenshots)
+
+  -  C:\Users\anton\gitrepo\testcypress\cypress\screenshots\lesson_20.cy.js\lesson_20     (1280x720)
+      -- Name field -- Check empty name (failed).png                                                
+  -  C:\Users\anton\gitrepo\testcypress\cypress\screenshots\lesson_20.cy.js\lesson_20     (1280x720)
+      -- Last Name field -- Check empty Last name (failed).png                                      
+
+
+====================================================================================================
+
+  (Run Finished)
+
+
+       Spec                                              Tests  Passing  Failing  Pending  Skipped  
+  ┌────────────────────────────────────────────────────────────────────────────────────────────────┐
+  │ ✖  lesson_20.cy.js                          03:42       42       40        2        -        - │
+  └────────────────────────────────────────────────────────────────────────────────────────────────┘
+    ✖  1 of 1 failed (100%)                     03:42       42       40        2        -        -  
+
