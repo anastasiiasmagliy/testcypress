@@ -70,12 +70,11 @@ Read more about supported browsers: https://on.cypress.io/launching-browsers
         √ Check Test123456789012 (5008ms)
         √ Check test1234 (5941ms)
         √ Check TEST1234 (5009ms)
-        √ Check Testtest (4986ms)
-        √ Check 12345678 (6025ms)
-        √ Check testtest (6015ms)
-        √ Check TESTTEST (5956ms)
-        √ Check !@#$%^&* (5025ms)
-    Authorization
+        √ Check Testtest (498
+The process that loads your configFile and runs your Node events exited unexpectedly (code 1073807364).
+
+Cypress cannot run your Node events without this process.
+on
       √ Check Log in and Log out (4421ms)
 
 
