@@ -1,0 +1,200 @@
+{
+  "stats": {
+    "suites": 1,
+    "tests": 6,
+    "passes": 6,
+    "pending": 0,
+    "failures": 0,
+    "start": "2026-12-05T21:53:25.600Z",
+    "end": "2026-12-05T21:53:36.513Z",
+    "duration": 10913,
+    "testsRegistered": 6,
+    "passPercent": 100,
+    "pendingPercent": 0,
+    "other": 0,
+    "hasOther": false,
+    "skipped": 0,
+    "hasSkipped": false
+  },
+  "results": [
+    {
+      "uuid": "8f86ad56-7bc5-4f94-bd3b-8702b15140df",
+      "title": "",
+      "fullFile": "cypress\\e2e\\lesson_19.cy.js",
+      "file": "cypress\\e2e\\lesson_19.cy.js",
+      "beforeHooks": [],
+      "afterHooks": [],
+      "tests": [],
+      "suites": [
+        {
+          "uuid": "ac1ce0a4-7413-45b4-9aba-0238238e3bba",
+          "title": "lesson_19",
+          "fullFile": "",
+          "file": "",
+          "beforeHooks": [],
+          "afterHooks": [],
+          "tests": [
+            {
+              "title": "check Home",
+              "fullTitle": "lesson_19 check Home",
+              "timedOut": null,
+              "duration": 3679,
+              "state": "passed",
+              "speed": "fast",
+              "pass": true,
+              "fail": false,
+              "pending": false,
+              "context": null,
+              "code": "cy.get(\".container\").find(\".btn.header-link.-active\").contains(\"Home\").should(\"be.visible\").click();\ncy.url().should(\"eq\", link);\ncy.get(\".container\").find(\".header-link.-guest\").contains(\"Guest log in\").should(\"be.visible\").click();\ncy.url().should(\"eq\", `${link}panel/garage`);",
+              "err": {},
+              "uuid": "67f38aef-b5f7-43ab-a36e-670aebf56719",
+              "parentUUID": "ac1ce0a4-7413-45b4-9aba-0238238e3bba",
+              "isHook": false,
+              "skipped": false
+            },
+            {
+              "title": "check About",
+              "fullTitle": "lesson_19 check About",
+              "timedOut": null,
+              "duration": 1607,
+              "state": "passed",
+              "speed": "fast",
+              "pass": true,
+              "fail": false,
+              "pending": false,
+              "context": null,
+              "code": "cy.window().its(\"scrollY\").should(\"eq\", 0);\ncy.get(\".container\").find(\".btn.header-link\").contains(\"About\").should(\"be.visible\").click();\ncy.url().should(\"eq\", link);\ncy.window().its(\"scrollY\").should(\"be.gt\", 0);",
+              "err": {},
+              "uuid": "ba236400-3625-4262-866a-566cd8c73253",
+              "parentUUID": "ac1ce0a4-7413-45b4-9aba-0238238e3bba",
+              "isHook": false,
+              "skipped": false
+            },
+            {
+              "title": "check Contacts",
+              "fullTitle": "lesson_19 check Contacts",
+              "timedOut": null,
+              "duration": 977,
+              "state": "passed",
+              "speed": "fast",
+              "pass": true,
+              "fail": false,
+              "pending": false,
+              "context": null,
+              "code": "cy.window().its(\"scrollY\").should(\"eq\", 0);\ncy.get(\".container\").find(\".btn.header-link\").contains(\"Contacts\").should(\"be.visible\").click();\ncy.url().should(\"eq\", link);\ncy.window().its(\"scrollY\").should(\"be.gt\", 0);",
+              "err": {},
+              "uuid": "b65a3f09-60f9-476b-a2d6-5169379c29c1",
+              "parentUUID": "ac1ce0a4-7413-45b4-9aba-0238238e3bba",
+              "isHook": false,
+              "skipped": false
+            },
+            {
+              "title": "check Sign In",
+              "fullTitle": "lesson_19 check Sign In",
+              "timedOut": null,
+              "duration": 1491,
+              "state": "passed",
+              "speed": "fast",
+              "pass": true,
+              "fail": false,
+              "pending": false,
+              "context": null,
+              "code": "cy.get(\".container\").find(\".btn.btn-outline-white.header_signin\").contains(\"Sign In\").should(\"be.visible\").click();\ncy.get(\".modal-content\").contains(\".modal-title\", \"Log in\").should(\"be.visible\");",
+              "err": {},
+              "uuid": "7aca0d83-8467-42ee-8bc5-e6ff70ad8144",
+              "parentUUID": "ac1ce0a4-7413-45b4-9aba-0238238e3bba",
+              "isHook": false,
+              "skipped": false
+            },
+            {
+              "title": "check socials",
+              "fullTitle": "lesson_19 check socials",
+              "timedOut": null,
+              "duration": 1385,
+              "state": "passed",
+              "speed": "fast",
+              "pass": true,
+              "fail": false,
+              "pending": false,
+              "context": null,
+              "code": "const myIcon = \".socials_icon.icon.icon-\";\ncy.get(\"#contactsSection\").find(`${myIcon}facebook`).closest(\"a\").should(\"be.visible\").should(\"have.attr\", \"href\", \"https://www.facebook.com/Hillel.IT.School\").and(\"have.attr\", \"target\", \"_blank\");\ncy.get(\"#contactsSection\").find(`${myIcon}telegram`).closest(\"a\").should(\"be.visible\").should(\"have.attr\", \"href\", \"https://t.me/ithillel_kyiv\").and(\"have.attr\", \"target\", \"_blank\");\ncy.get(\"#contactsSection\").find(`${myIcon}youtube`).closest(\"a\").should(\"be.visible\").should(\"have.attr\", \"href\", \"https://www.youtube.com/user/HillelITSchool?sub_confirmation=1\").and(\"have.attr\", \"target\", \"_blank\");\ncy.get(\"#contactsSection\").find(`${myIcon}instagram`).closest(\"a\").should(\"be.visible\").should(\"have.attr\", \"href\", \"https://www.instagram.com/hillel_itschool/\").and(\"have.attr\", \"target\", \"_blank\");\ncy.get(\"#contactsSection\").find(`${myIcon}linkedin`).closest(\"a\").should(\"be.visible\").should(\"have.attr\", \"href\", \"https://www.linkedin.com/school/ithillel/\").and(\"have.attr\", \"target\", \"_blank\");",
+              "err": {},
+              "uuid": "2f3df5b5-d789-434c-a5e4-57256d4d20e8",
+              "parentUUID": "ac1ce0a4-7413-45b4-9aba-0238238e3bba",
+              "isHook": false,
+              "skipped": false
+            },
+            {
+              "title": "check contacts in footer",
+              "fullTitle": "lesson_19 check contacts in footer",
+              "timedOut": null,
+              "duration": 910,
+              "state": "passed",
+              "speed": "fast",
+              "pass": true,
+              "fail": false,
+              "pending": false,
+              "context": null,
+              "code": "cy.get(\".contacts_link.display-4\").contains(\"ithillel.ua\").should(\"be.visible\").should(\"have.attr\", \"href\", \"https://ithillel.ua\").and(\"have.attr\", \"target\", \"_blank\");\ncy.get(\".contacts_link.h4\").contains(\"support@ithillel.ua\").should(\"be.visible\").and(\"have.attr\", \"href\", \"mailto:developer@ithillel.ua\");",
+              "err": {},
+              "uuid": "eea4a936-d9cb-4a4a-ba79-6a8a10c2b5dd",
+              "parentUUID": "ac1ce0a4-7413-45b4-9aba-0238238e3bba",
+              "isHook": false,
+              "skipped": false
+            }
+          ],
+          "suites": [],
+          "passes": [
+            "67f38aef-b5f7-43ab-a36e-670aebf56719",
+            "ba236400-3625-4262-866a-566cd8c73253",
+            "b65a3f09-60f9-476b-a2d6-5169379c29c1",
+            "7aca0d83-8467-42ee-8bc5-e6ff70ad8144",
+            "2f3df5b5-d789-434c-a5e4-57256d4d20e8",
+            "eea4a936-d9cb-4a4a-ba79-6a8a10c2b5dd"
+          ],
+          "failures": [],
+          "pending": [],
+          "skipped": [],
+          "duration": 10049,
+          "root": false,
+          "rootEmpty": false,
+          "_timeout": 2000
+        }
+      ],
+      "passes": [],
+      "failures": [],
+      "pending": [],
+      "skipped": [],
+      "duration": 0,
+      "root": true,
+      "rootEmpty": true,
+      "_timeout": 2000
+    }
+  ],
+  "meta": {
+    "mocha": {
+      "version": "7.2.0"
+    },
+    "mochawesome": {
+      "options": {
+        "quiet": false,
+        "reportFilename": "mochawesome",
+        "saveHtml": false,
+        "saveJson": true,
+        "consoleReporter": "spec",
+        "useInlineDiffs": false,
+        "code": true
+      },
+      "version": "8.1.1"
+    },
+    "marge": {
+      "options": {
+        "reportDir": "cypress/results",
+        "overwrite": false,
+        "html": false,
+        "json": true
+      },
+      "version": "6.3.2"
+    }
+  }
+}
