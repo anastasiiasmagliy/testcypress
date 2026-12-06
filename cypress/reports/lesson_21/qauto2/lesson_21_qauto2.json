@@ -1,0 +1,130 @@
+{
+  "stats": {
+    "suites": 1,
+    "tests": 1,
+    "passes": 0,
+    "pending": 1,
+    "failures": 1,
+    "start": "2026-12-06T15:16:58.952Z",
+    "end": "2026-12-06T15:17:06.595Z",
+    "duration": 7643,
+    "testsRegistered": 2,
+    "passPercent": 0,
+    "pendingPercent": 50,
+    "other": 0,
+    "hasOther": false,
+    "skipped": 0,
+    "hasSkipped": false
+  },
+  "results": [
+    {
+      "uuid": "a573b5f6-19a5-4c29-954a-80f8794b7cf0",
+      "title": "",
+      "fullFile": "cypress\\e2e\\lesson_21.cy.js",
+      "file": "cypress\\e2e\\lesson_21.cy.js",
+      "beforeHooks": [],
+      "afterHooks": [],
+      "tests": [],
+      "suites": [
+        {
+          "uuid": "6c1d0e8d-4466-4b47-9d1a-84c85768bf9d",
+          "title": "lesson_21",
+          "fullFile": "",
+          "file": "",
+          "beforeHooks": [],
+          "afterHooks": [],
+          "tests": [
+            {
+              "title": "Registration",
+              "fullTitle": "lesson_21 Registration",
+              "timedOut": null,
+              "duration": 0,
+              "state": "pending",
+              "speed": null,
+              "pass": false,
+              "fail": false,
+              "pending": true,
+              "context": null,
+              "code": "cy.get(\".hero-descriptor_btn.btn.btn-primary\").contains(\"Sign up\").should(\"be.visible\").click();\ncy.get(\".modal-content\").contains(\".modal-title\", \"Registration\").should(\"be.visible\");\ncy.env([\"userRegaData\"]).then(env => {\n  cy.get(\"#signupName\").type(env.userRegaData.name);\n  cy.get(\"#signupLastName\").type(env.userRegaData.lastName);\n  cy.get(\"#signupEmail\").type(env.userRegaData.email);\n  cy.get(\"#signupPassword\").type(env.userRegaData.password);\n  cy.get(\"#signupRepeatPassword\").type(env.userRegaData.password);\n});\ncy.get(\".btn.btn-primary\").contains(\"Register\").should(\"be.enabled\").should(\"be.visible\").click();\ncy.location(\"pathname\").should(\"eq\", \"/panel/garage\");",
+              "err": {},
+              "uuid": "8da0ad82-b6e7-44f2-98d6-9e27f1f4130b",
+              "parentUUID": "6c1d0e8d-4466-4b47-9d1a-84c85768bf9d",
+              "isHook": false,
+              "skipped": false
+            },
+            {
+              "title": "Add new Car and Fuel Expenses",
+              "fullTitle": "lesson_21 Add new Car and Fuel Expenses",
+              "timedOut": null,
+              "duration": 7605,
+              "state": "failed",
+              "speed": null,
+              "pass": false,
+              "fail": true,
+              "pending": false,
+              "context": null,
+              "code": "const mileage = \"100\";\ngarageNewPage.addCar(mileage);\ncy.get(\"@selectedBrand\").then(brand => {\n  cy.get(\"@selectedModel\").then(model => {\n    const nameVehicle = `${brand} ${model}`;\n    cy.get(\".car_name.h2\").first().should(\"be.visible\").should(\"contain.text\", nameVehicle);\n    const numberOfLiters = \"1\";\n    const totalCost = \"1\";\n    expensesNewPage.addFuel(nameVehicle, mileage, numberOfLiters, totalCost);\n    cy.get(\".panel-page_heading.d-flex.flex-column.flex-lg-row\").contains(\"Fuel expenses\").should(\"be.visible\");\n    cy.get(\"#carSelectDropdown\").should(\"be.visible\").should(\"contain.text\", nameVehicle);\n    cy.get(\"@selectedDate\").then(date => {\n      cy.get(\"@newMileage\").then(newMileage => {\n        cy.get(\".table.expenses_table\").should(\"be.visible\").should(\"contain.text\", date).and(\"contain.text\", newMileage).and(\"contain.text\", numberOfLiters).and(\"contain.text\", totalCost);\n      });\n    });\n  });\n});",
+              "err": {
+                "message": "AssertionError: Timed out retrying after 4000ms: expected 'https://qauto2.forstudy.space/panel/garage' to include 'https://qauto.forstudy.space/panel/garage'\n\nBecause this error occurred during a `before each` hook we are skipping the remaining tests in the current suite: `lesson_21`",
+                "estack": "AssertionError: Timed out retrying after 4000ms: expected 'https://qauto2.forstudy.space/panel/garage' to include 'https://qauto.forstudy.space/panel/garage'\n\nBecause this error occurred during a `before each` hook we are skipping the remaining tests in the current suite: `lesson_21`\n    at Context.eval (webpack://testcypress/./cypress/support/commands.js:46:11)\n    at wrapped (https://qauto2.forstudy.space/__cypress/runner/cypress_runner.js:156889:43)",
+                "diff": null
+              },
+              "uuid": "3d9957b2-13f3-4ef3-a50b-95f3c0d82dbc",
+              "parentUUID": "6c1d0e8d-4466-4b47-9d1a-84c85768bf9d",
+              "isHook": false,
+              "skipped": false
+            }
+          ],
+          "suites": [],
+          "passes": [],
+          "failures": [
+            "3d9957b2-13f3-4ef3-a50b-95f3c0d82dbc"
+          ],
+          "pending": [
+            "8da0ad82-b6e7-44f2-98d6-9e27f1f4130b"
+          ],
+          "skipped": [],
+          "duration": 7605,
+          "root": false,
+          "rootEmpty": false,
+          "_timeout": 2000
+        }
+      ],
+      "passes": [],
+      "failures": [],
+      "pending": [],
+      "skipped": [],
+      "duration": 0,
+      "root": true,
+      "rootEmpty": true,
+      "_timeout": 2000
+    }
+  ],
+  "meta": {
+    "mocha": {
+      "version": "7.2.0"
+    },
+    "mochawesome": {
+      "options": {
+        "quiet": false,
+        "reportFilename": "lesson_21_qauto2",
+        "saveHtml": true,
+        "saveJson": true,
+        "consoleReporter": "spec",
+        "useInlineDiffs": false,
+        "code": true
+      },
+      "version": "8.1.1"
+    },
+    "marge": {
+      "options": {
+        "reportDir": "cypress/reports/lesson_21/qauto2",
+        "overwrite": true,
+        "html": true,
+        "json": true,
+        "reportFilename": "lesson_21_qauto2"
+      },
+      "version": "6.3.2"
+    }
+  }
+}

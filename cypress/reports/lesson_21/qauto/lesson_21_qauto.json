@@ -1,0 +1,126 @@
+{
+  "stats": {
+    "suites": 1,
+    "tests": 1,
+    "passes": 1,
+    "pending": 1,
+    "failures": 0,
+    "start": "2026-12-06T15:16:23.744Z",
+    "end": "2026-12-06T15:16:30.534Z",
+    "duration": 6790,
+    "testsRegistered": 2,
+    "passPercent": 100,
+    "pendingPercent": 50,
+    "other": 0,
+    "hasOther": false,
+    "skipped": 0,
+    "hasSkipped": false
+  },
+  "results": [
+    {
+      "uuid": "9d861503-347f-499d-8b1c-d3b399f7e976",
+      "title": "",
+      "fullFile": "cypress\\e2e\\lesson_21.cy.js",
+      "file": "cypress\\e2e\\lesson_21.cy.js",
+      "beforeHooks": [],
+      "afterHooks": [],
+      "tests": [],
+      "suites": [
+        {
+          "uuid": "18fbe292-e5d0-40e3-8cfc-cd9096d6fd31",
+          "title": "lesson_21",
+          "fullFile": "",
+          "file": "",
+          "beforeHooks": [],
+          "afterHooks": [],
+          "tests": [
+            {
+              "title": "Registration",
+              "fullTitle": "lesson_21 Registration",
+              "timedOut": null,
+              "duration": 0,
+              "state": "pending",
+              "speed": null,
+              "pass": false,
+              "fail": false,
+              "pending": true,
+              "context": null,
+              "code": "cy.get(\".hero-descriptor_btn.btn.btn-primary\").contains(\"Sign up\").should(\"be.visible\").click();\ncy.get(\".modal-content\").contains(\".modal-title\", \"Registration\").should(\"be.visible\");\ncy.env([\"userRegaData\"]).then(env => {\n  cy.get(\"#signupName\").type(env.userRegaData.name);\n  cy.get(\"#signupLastName\").type(env.userRegaData.lastName);\n  cy.get(\"#signupEmail\").type(env.userRegaData.email);\n  cy.get(\"#signupPassword\").type(env.userRegaData.password);\n  cy.get(\"#signupRepeatPassword\").type(env.userRegaData.password);\n});\ncy.get(\".btn.btn-primary\").contains(\"Register\").should(\"be.enabled\").should(\"be.visible\").click();\ncy.location(\"pathname\").should(\"eq\", \"/panel/garage\");",
+              "err": {},
+              "uuid": "c995e265-661f-4b9d-a177-7c3af23b6ae3",
+              "parentUUID": "18fbe292-e5d0-40e3-8cfc-cd9096d6fd31",
+              "isHook": false,
+              "skipped": false
+            },
+            {
+              "title": "Add new Car and Fuel Expenses",
+              "fullTitle": "lesson_21 Add new Car and Fuel Expenses",
+              "timedOut": null,
+              "duration": 6717,
+              "state": "passed",
+              "speed": "medium",
+              "pass": true,
+              "fail": false,
+              "pending": false,
+              "context": null,
+              "code": "const mileage = \"100\";\ngarageNewPage.addCar(mileage);\ncy.get(\"@selectedBrand\").then(brand => {\n  cy.get(\"@selectedModel\").then(model => {\n    const nameVehicle = `${brand} ${model}`;\n    cy.get(\".car_name.h2\").first().should(\"be.visible\").should(\"contain.text\", nameVehicle);\n    const numberOfLiters = \"1\";\n    const totalCost = \"1\";\n    expensesNewPage.addFuel(nameVehicle, mileage, numberOfLiters, totalCost);\n    cy.get(\".panel-page_heading.d-flex.flex-column.flex-lg-row\").contains(\"Fuel expenses\").should(\"be.visible\");\n    cy.get(\"#carSelectDropdown\").should(\"be.visible\").should(\"contain.text\", nameVehicle);\n    cy.get(\"@selectedDate\").then(date => {\n      cy.get(\"@newMileage\").then(newMileage => {\n        cy.get(\".table.expenses_table\").should(\"be.visible\").should(\"contain.text\", date).and(\"contain.text\", newMileage).and(\"contain.text\", numberOfLiters).and(\"contain.text\", totalCost);\n      });\n    });\n  });\n});",
+              "err": {},
+              "uuid": "d3f6235f-2927-4d72-9c4b-2a8c29eb84ed",
+              "parentUUID": "18fbe292-e5d0-40e3-8cfc-cd9096d6fd31",
+              "isHook": false,
+              "skipped": false
+            }
+          ],
+          "suites": [],
+          "passes": [
+            "d3f6235f-2927-4d72-9c4b-2a8c29eb84ed"
+          ],
+          "failures": [],
+          "pending": [
+            "c995e265-661f-4b9d-a177-7c3af23b6ae3"
+          ],
+          "skipped": [],
+          "duration": 6717,
+          "root": false,
+          "rootEmpty": false,
+          "_timeout": 2000
+        }
+      ],
+      "passes": [],
+      "failures": [],
+      "pending": [],
+      "skipped": [],
+      "duration": 0,
+      "root": true,
+      "rootEmpty": true,
+      "_timeout": 2000
+    }
+  ],
+  "meta": {
+    "mocha": {
+      "version": "7.2.0"
+    },
+    "mochawesome": {
+      "options": {
+        "quiet": false,
+        "reportFilename": "lesson_21_qauto",
+        "saveHtml": true,
+        "saveJson": true,
+        "consoleReporter": "spec",
+        "useInlineDiffs": false,
+        "code": true
+      },
+      "version": "8.1.1"
+    },
+    "marge": {
+      "options": {
+        "reportDir": "cypress/reports/lesson_21/qauto",
+        "overwrite": true,
+        "html": true,
+        "json": true,
+        "reportFilename": "lesson_21_qauto"
+      },
+      "version": "6.3.2"
+    }
+  }
+}
