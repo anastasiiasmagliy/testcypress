@@ -70,3 +70,36 @@ Cypress.Commands.add("logout", () => {
     .click();
   cy.url().should("eq", "https://qauto.forstudy.space/");
 });
+
+Cypress.Commands.add("deleteAllCars", () => {
+  cy.request("GET", "/api/cars").then((response) => {
+    expect(response.status).to.equal(200);
+    const cars = response.body.data;
+    cars.forEach((car) => {
+      cy.request("DELETE", `/api/cars/${car.id}`).then((response) => {
+        expect(response.status).to.equal(200);
+      });
+    });
+    cy.request("GET", "/api/cars").then((response) => {
+      expect(response.status).to.equal(200);
+      expect(response.body.data).to.have.length(0);
+    });
+  });
+});
+
+Cypress.Commands.add(
+  "createExpense",
+  (carId, reportedAt, mileage, liters, totalCost) => {
+   return cy.request("POST", "/api/expenses", {
+      carId: carId,
+      reportedAt: reportedAt,
+      mileage: mileage,
+      liters: liters,
+      totalCost: totalCost,
+      forceMileage: false
+    }).then((response) => {
+      expect(response.status).to.equal(200);
+      return response;
+    });
+  },
+);
